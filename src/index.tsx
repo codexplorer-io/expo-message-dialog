@@ -2,6 +2,7 @@ import React from 'react';
 import {
     View,
     Text,
+    ScrollView,
     StyleSheet
 } from 'react-native';
 import { createStore, createStateHook, createActionsHook } from 'react-sweet-state';
@@ -231,7 +232,7 @@ export const MessageDialog: React.FC = () => {
                     </Text>
                 </View>
             )}
-            <View style={styles.content}>
+            <ScrollView style={styles.content} bounces={false}>
                 {renderContent ? (
                     renderContent()
                 ) : (
@@ -239,7 +240,7 @@ export const MessageDialog: React.FC = () => {
                         {message}
                     </Text>
                 )}
-            </View>
+            </ScrollView>
             {actions?.length > 0 && (
                 <View style={styles.actionsContainer}>
                     {map(
@@ -280,6 +281,7 @@ const styles = StyleSheet.create({
         flexShrink: 1
     },
     content: {
+        flexShrink: 1,
         marginBottom: 20
     },
     messageText: {
